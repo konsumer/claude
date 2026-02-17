@@ -2,7 +2,9 @@ node_modules
 __pycache__
 .DS_Store
 .external/
+.claude/library/
 
 # these are often system-wide ignored, but I want them stored here
 !.claude/
 !CLAUDE.md
+.claude/settings.local.json

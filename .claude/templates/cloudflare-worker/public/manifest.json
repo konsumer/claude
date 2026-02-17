@@ -1,0 +1,10 @@
+{
+  "name": "Fullstack App",
+  "short_name": "Fullstack",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "description": "Fullstack web application",
+  "icons": []
+}

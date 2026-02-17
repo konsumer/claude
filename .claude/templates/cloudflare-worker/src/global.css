@@ -1,0 +1,8 @@
+@import 'tailwindcss';
+
+@plugin "@tailwindcss/typography";
+@plugin "daisyui" {
+  logs: false;
+}
+
+/* Try to just use tailwind/daisy for everything */

@@ -1,0 +1,5 @@
+# Ignore these files from being uploaded to Cloudflare Pages
+node_modules/
+.git/
+.env*
+*.log

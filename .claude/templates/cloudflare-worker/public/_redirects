@@ -1,0 +1,2 @@
+# Redirect www to non-www (example)
+# https://www.example.com/* https://example.com/:splat 301

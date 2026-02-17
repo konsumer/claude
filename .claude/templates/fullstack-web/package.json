@@ -1,0 +1,24 @@
+{
+  "name": "fullstack-project",
+  "version": "0.0.0",
+  "description": "Fullstack web application with Qwik, Tailwind CSS and DaisyUI",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --mode ssr --open",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "npm run preview",
+    "test": "node --test",
+    "fmt": "npx -y prettier -w ."
+  },
+  "devDependencies": {
+    "@builder.io/qwik": "latest",
+    "@builder.io/qwik-city": "latest",
+    "@tailwindcss/typography": "latest",
+    "daisyui": "latest",
+    "tailwindcss": "latest",
+    "undici": "latest",
+    "vite": "latest"
+  }
+}

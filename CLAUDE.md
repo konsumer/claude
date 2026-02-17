@@ -17,6 +17,20 @@ Put a clear description of your project here.
 
 (put more here)
 
+# Quick Start
+
+To start a new project from a template:
+```bash
+uv run .claude/scripts/setup_project.py [template-name]
+```
+
+Available templates: `node-project`, `python-project`, `bun-project`, `fullstack-web`
+
+To check if all required dependencies are installed:
+```bash
+uv run .claude/scripts/check_deps.py
+```
+
 # Languages
 
 ## Python
@@ -74,6 +88,149 @@ if __name__ == "__main__":
 - `start` script is general "start this project with reasonable defaults"
 - `test` script is general "test this project with reasonable defaults" it should use the no-dependencies `node --test` runtime, and not need jest/vitest/etc
 - `fmt` script should format code with `npx -y prettier -w .` for standardjs formatting.
+
+# Testing
+
+## Principles
+
+1. **Write tests for new features** - Add tests alongside new functionality
+2. **Run tests before refactoring** - Ensure baseline works before changes
+3. **Keep tests simple** - Test behavior, not implementation details
+4. **Fast feedback** - Use watch mode and run tests frequently
+
+## Test Structure
+
+**Node.js:** Use built-in `node:test` runner (no dependencies needed)
+```javascript
+import { test } from 'node:test'
+import assert from 'node:assert'
+
+test('describes behavior', () => {
+  assert.strictEqual(actual, expected)
+})
+```
+
+**Python:** Use pytest for clarity
+```python
+def test_describes_behavior():
+    assert actual == expected
+```
+
+**Bun:** Use built-in test runner
+```typescript
+import { test, expect } from 'bun:test'
+
+test('describes behavior', () => {
+  expect(actual).toBe(expected)
+})
+```
+
+## Running Tests
+
+Use the `/test` command or run directly:
+- Node: `npm test` or `node --test`
+- Python: `uv run pytest`
+- Bun: `bun test`
+
+# Error Handling
+
+## Principles
+
+1. **Fail fast** - Catch errors early and exit with clear messages
+2. **Provide context** - Include relevant information in error messages
+3. **Don't hide errors** - Let exceptions bubble up with useful context
+4. **Validate at boundaries** - Check user input and external data
+
+## Patterns
+
+**Python:**
+```python
+# Raise ScriptError for fatal errors in automation scripts
+if not critical_file.exists():
+    raise ScriptError(f"Required file not found: {critical_file}")
+
+# Use standard exceptions for library code
+if value < 0:
+    raise ValueError(f"Expected positive value, got {value}")
+```
+
+**JavaScript:**
+```javascript
+// Throw descriptive errors
+if (!config.apiKey) {
+  throw new Error('API key is required in config')
+}
+
+// Validate early
+function processData(data) {
+  if (!Array.isArray(data)) {
+    throw new TypeError('data must be an array')
+  }
+  // ... process
+}
+```
+
+# Debugging
+
+## Approaches
+
+1. **Read error messages carefully** - They usually tell you exactly what's wrong
+2. **Check the basics first** - File paths, permissions, environment variables
+3. **Isolate the problem** - Create minimal reproduction
+4. **Use print/log debugging** - Simple and effective
+5. **Read the source** - For external dependencies, clone and grep the repo
+
+## Common Issues
+
+**File not found:**
+- Check absolute vs relative paths
+- Verify working directory
+- Check file permissions
+
+**Import/module errors:**
+- Check dependency is installed
+- Verify import path is correct
+- Check for circular dependencies
+
+**Test failures:**
+- Run single test in isolation
+- Check test setup/teardown
+- Verify test data is correct
+
+# Common Workflows
+
+## Starting a New Project
+
+1. Choose a template: `node-project`, `python-project`, `bun-project`, or `fullstack-web`
+2. Run setup: `uv run .claude/scripts/setup_project.py [template]`
+3. Install dependencies
+4. Verify setup: `uv run .claude/scripts/check_deps.py`
+5. Start coding!
+
+## Adding a Feature
+
+1. Write tests for the new behavior (TDD approach)
+2. Implement the feature
+3. Run tests: `/test`
+4. Format code: `/lint --fix` or `npm run fmt`
+5. Commit changes
+
+## Refactoring
+
+1. Run existing tests to establish baseline
+2. Use `/refactor` command for systematic changes
+3. Refactor incrementally, testing after each change
+4. Update tests if behavior changes
+5. Verify all tests pass
+
+## Debugging an Issue
+
+1. Reproduce the problem consistently
+2. Read error messages and stack traces
+3. Add logging/print statements to narrow down location
+4. Check recent changes (git log, git diff)
+5. Use debugger if needed (node inspect, pdb)
+6. Fix and add test to prevent regression
 
 # Library
 

@@ -1,0 +1,14 @@
+{
+  "name": "project-name",
+  "version": "1.0.0",
+  "description": "Project description",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test",
+    "fmt": "npx -y prettier -w ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}

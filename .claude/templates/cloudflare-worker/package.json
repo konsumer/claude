@@ -1,0 +1,29 @@
+{
+  "name": "cloudflare-project",
+  "version": "0.0.0",
+  "description": "Qwik application for Cloudflare Workers/Pages with Tailwind CSS and DaisyUI",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "vite --mode ssr --open",
+    "build": "npm run build.client && npm run build.server",
+    "build.client": "vite build",
+    "build.preview": "vite build --ssr src/entry.preview.tsx",
+    "build.server": "vite build -c adapters/cloudflare-pages/vite.config.js && npm run build.preview",
+    "deploy": "wrangler pages deploy ./dist",
+    "preview": "wrangler pages dev ./dist",
+    "start": "npm run preview",
+    "test": "node --test",
+    "fmt": "npx -y prettier -w ."
+  },
+  "devDependencies": {
+    "@builder.io/qwik": "latest",
+    "@builder.io/qwik-city": "latest",
+    "@tailwindcss/typography": "latest",
+    "daisyui": "latest",
+    "tailwindcss": "latest",
+    "undici": "latest",
+    "vite": "latest",
+    "wrangler": "latest"
+  }
+}
