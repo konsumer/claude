@@ -10,7 +10,9 @@ Quick-start templates for common project types:
 - **node-project** - Node.js with standard npm scripts
 - **python-project** - Python with uv and pytest
 - **bun-project** - Bun/TypeScript setup
-- **fullstack-web** - Express backend + Vite frontend
+- **c-project** - C with CMake, FetchContent, and Makefile
+- **fullstack-web** - Qwik fullstack app (frontend + backend)
+- **cloudflare-worker** - Qwik app for Cloudflare Workers/Pages
 
 ### 🔧 Build Utilities
 

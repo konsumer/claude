@@ -89,6 +89,56 @@ if __name__ == "__main__":
 - `test` script is general "test this project with reasonable defaults" it should use the no-dependencies `node --test` runtime, and not need jest/vitest/etc
 - `fmt` script should format code with `npx -y prettier -w .` for standardjs formatting.
 
+## C
+
+- Use **CMake** for building (minimum version 3.14)
+- Use **FetchContent** for dependencies instead of git submodules
+- Code style: StandardJS-inspired (2 spaces, no tabs) enforced with clang-format
+- Wrap common tasks in a **self-documenting Makefile**
+- An annotated example is below. All C projects should follow these patterns:
+
+```c
+// Always include guards in headers
+#ifndef PROJECT_H
+#define PROJECT_H
+
+// Use clear function documentation
+/**
+ * Add two integers
+ * @param a First integer
+ * @param b Second integer
+ * @return Sum of a and b
+ */
+int add(int a, int b);
+
+#endif // PROJECT_H
+```
+
+**CMakeLists.txt structure:**
+```cmake
+cmake_minimum_required(VERSION 3.14)
+project(project-name VERSION 1.0.0 LANGUAGES C)
+
+# Always set C standard
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+
+# Use FetchContent for dependencies
+include(FetchContent)
+FetchContent_Declare(
+  libname
+  GIT_REPOSITORY https://github.com/user/repo.git
+  GIT_TAG v1.0.0
+)
+FetchContent_MakeAvailable(libname)
+```
+
+**Makefile conventions:**
+- Use `make help` as default target to show all available commands
+- Color output for better visibility
+- Self-documenting targets with `##` comments
+- Common targets: `build`, `test`, `run`, `fmt`, `clean`
+
 # Testing
 
 ## Principles
